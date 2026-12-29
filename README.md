@@ -26,6 +26,11 @@ Both endpoints share the same API keys and balance. Switch `FLUX_BASE_URL` to `h
 flux-api-examples/
 ├── README.md
 ├── README.zh-CN.md
+├── scripts/
+│   ├── flux-codex-setup.cmd        # Windows one-click setup for Codex
+│   ├── flux-codex-setup.sh         # macOS / Linux one-click setup for Codex
+│   ├── flux-claude-setup.cmd       # Windows one-click setup for Claude Code
+│   └── flux-claude-setup.sh        # macOS / Linux one-click setup for Claude Code
 ├── configs/
 │   ├── claude-code.env.example     # Claude Code environment template
 │   ├── codex-config.toml.example   # Codex CLI provider template
@@ -78,6 +83,24 @@ python3 examples/python/quickstart.py gemini
 ```bash
 bash examples/curl/cheatsheet.sh
 ```
+
+## One-Click Setup Scripts (Recommended)
+
+Separate scripts are provided for **Codex** and **Claude Code** so each tool receives its matching API key. All scripts default to the CN-optimized primary endpoint (`https://api.tryflux.net`) and roll back in memory if a write error occurs.
+
+- **Windows** (double-click after closing the client):
+  - Codex: [`scripts/flux-codex-setup.cmd`](./scripts/flux-codex-setup.cmd) ([Direct download](https://docs.tryflux.net/scripts/flux-codex-setup.cmd))
+  - Claude Code: [`scripts/flux-claude-setup.cmd`](./scripts/flux-claude-setup.cmd) ([Direct download](https://docs.tryflux.net/scripts/flux-claude-setup.cmd))
+  - *SmartScreen note*: The scripts are plain-text and open source. If Windows SmartScreen warns on first launch, you can inspect the file in Notepad first, then choose **More info -> Run anyway**.
+- **macOS / Linux**:
+  ```bash
+  # Codex
+  (setup=$(mktemp) && trap 'rm -f "$setup"' EXIT && curl -fsSL https://docs.tryflux.net/scripts/flux-codex-setup.sh -o "$setup" && bash "$setup")
+
+  # Claude Code
+  (setup=$(mktemp) && trap 'rm -f "$setup"' EXIT && curl -fsSL https://docs.tryflux.net/scripts/flux-claude-setup.sh -o "$setup" && bash "$setup")
+  ```
+  The Claude Code scripts merge non-destructively into `settings.json` and automatically remove any stale `env.ANTHROPIC_API_KEY` to avoid dual-credential conflicts.
 
 ## Client & Coding Agent Templates
 

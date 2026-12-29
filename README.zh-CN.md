@@ -56,6 +56,24 @@ python3 examples/python/quickstart.py gemini
 
 参见 [`examples/curl/cheatsheet.sh`](./examples/curl/cheatsheet.sh)。
 
+## 一键配置脚本（推荐）
+
+为避免将不同分组的 API Key 填混，**Codex** 与 **Claude Code** 提供各自独立的脚本，默认接入国内优化主线路（`https://api.tryflux.net`），写入前做内存快照、失败自动回滚：
+
+- **Windows**（先完全退出客户端，下载后双击运行并隐藏粘贴 API Key）：
+  - Codex：[`scripts/flux-codex-setup.cmd`](./scripts/flux-codex-setup.cmd)（[国内直连下载](https://docs.tryflux.net/scripts/flux-codex-setup.cmd)）
+  - Claude Code：[`scripts/flux-claude-setup.cmd`](./scripts/flux-claude-setup.cmd)（[国内直连下载](https://docs.tryflux.net/scripts/flux-claude-setup.cmd)）
+  - *提示*：脚本源码公开透明；首次双击如遇 Windows SmartScreen 提示未知发布者，可先用记事本查验内容，再点「更多信息 → 仍要运行」。
+- **macOS / Linux**：
+  ```bash
+  # Codex
+  (setup=$(mktemp) && trap 'rm -f "$setup"' EXIT && curl -fsSL https://docs.tryflux.net/scripts/flux-codex-setup.sh -o "$setup" && bash "$setup")
+
+  # Claude Code
+  (setup=$(mktemp) && trap 'rm -f "$setup"' EXIT && curl -fsSL https://docs.tryflux.net/scripts/flux-claude-setup.sh -o "$setup" && bash "$setup")
+  ```
+  Claude Code 脚本会无损合并 `settings.json`，并自动移除旧的 `env.ANTHROPIC_API_KEY`，防止同时发送两份凭据导致鉴权冲突。
+
 ## 常见 Agent / 客户端配置模板
 
 - **Claude Code**：参考 [`configs/claude-code.env.example`](./configs/claude-code.env.example) 设置 `ANTHROPIC_BASE_URL`（填域名即可，不要带 `/v1`）与 `ANTHROPIC_AUTH_TOKEN`。
