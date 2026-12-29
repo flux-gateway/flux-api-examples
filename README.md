@@ -90,7 +90,7 @@ bash examples/curl/cheatsheet.sh
 ## Billing, Invoicing & Team Reimbursement
 
 - **Transparent pay-as-you-go metering** with clear per-request usage logs in the console.
-- **Self-service electronic invoices (`电子普通发票`)**: Eligible paid orders totaling **¥200+** can be combined in the [Flux Console](https://tryflux.net) using your personal or company title and tax ID.
+- **Self-service electronic general invoices**: Eligible paid orders totaling **¥200+** can be combined in the [Flux Console](https://tryflux.net) using your personal or company title and tax ID.
 - **Downloadable PDF invoices & billing records** to streamline developer reimbursement and team reconciliation.
 - **Corporate & team inquiries**: Contact [support@tryflux.net](mailto:support@tryflux.net) for business procurement or dedicated requirements.
 
