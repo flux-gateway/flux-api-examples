@@ -1,0 +1,16 @@
+{
+  "name": "Flux",
+  "protocol": "openai-compatible",
+  "baseUrl": "https://api.tryflux.net/v1",
+  "backupBaseUrl": "https://api.fluxrt.com/v1",
+  "apiKeyEnv": "FLUX_API_KEY",
+  "docs": "https://docs.tryflux.net",
+  "modelsUrl": "https://tryflux.net/models",
+  "exampleModels": [
+    "gpt-6.3-astra",
+    "claude-opus-5-5",
+    "gemini-4-neon",
+    "deepseek-v4.1-flash"
+  ],
+  "notes": "For Gemini native endpoints use https://api.tryflux.net/v1beta; for Anthropic Messages use https://api.tryflux.net without /v1."
+}

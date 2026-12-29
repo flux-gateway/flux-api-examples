@@ -1,0 +1,13 @@
+# Codex CLI configuration template (~/.codex/config.toml)
+# Export FLUX_API_KEY in your shell environment before running `codex`.
+
+model_provider = "flux"
+model = "gpt-6.3-astra"
+
+[model_providers.flux]
+name = "Flux"
+base_url = "https://api.tryflux.net/v1"
+# Backup endpoint:
+# base_url = "https://api.fluxrt.com/v1"
+env_key = "FLUX_API_KEY"
+wire_api = "responses"
